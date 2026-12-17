@@ -187,5 +187,24 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 function setAudience(audience){data.audience=audience;document.body.dataset.audience=audience;document.querySelectorAll('[data-audience]').forEach(el=>el.classList.toggle('active',el.dataset.audience===audience));let isGirls=audience==='girls',isBoys=audience==='boys';$('#goalHint').textContent=isGirls?'اختاري أهدافاً بسيطة تودين المحافظة عليها':isBoys?'اختر أهدافاً بسيطة تود المحافظة عليها':'اختر أهدافاً بسيطة تود المحافظة عليها';$('#goalInput').placeholder=isGirls?'أضيفي هدفاً...':isBoys?'أضف هدفاً...':'أضف هدفاً...';save()}
 document.querySelectorAll('.audience-switch [data-audience]').forEach(el=>el.addEventListener('click',()=>setAudience(el.dataset.audience)));
 setAudience(data.audience);
+let installPrompt=null;
+const installBtn=$('#installBtn');
+const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+if(!isStandalone()){
+ installBtn.hidden=false;
+ window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;installBtn.textContent='＋ تثبيت التطبيق'});
+ window.addEventListener('appinstalled',()=>{installPrompt=null;installBtn.hidden=true;toast('تم تثبيت التطبيق بنجاح')});
+ installBtn.addEventListener('click',async()=>{
+  if(installPrompt){
+   installPrompt.prompt();
+   const choice=await installPrompt.userChoice;
+   if(choice.outcome==='accepted')installBtn.hidden=true;
+   installPrompt=null;
+   return;
+  }
+  const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;
+  toast(isIOS?'للتثبيت: اضغط مشاركة في Safari ثم «إضافة إلى الشاشة الرئيسية»':'للتثبيت: افتح قائمة المتصفح ⋮ ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»');
+ });
+}
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
 })();

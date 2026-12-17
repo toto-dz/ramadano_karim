@@ -134,3 +134,5 @@ body[data-audience="boys"] .closing,body[data-audience="all"] .closing,body[data
   .table-foot{gap:8px;line-height:1.5;font-size:9px}
   .toast{width:calc(100% - 32px);text-align:center;bottom:12px}
 }
+
+.install-btn{background:#8d4b83;color:#fff;box-shadow:0 3px 14px #68365c24}.install-btn[hidden]{display:none}@media(max-width:560px){.topbar{padding:12px}.top-actions{gap:5px}.install-btn{padding:8px 10px;font-size:11px}.settings-btn{padding:8px 11px}}
