@@ -189,20 +189,37 @@ setAudience(data.audience);
 let installPrompt=null;
 const installBtn=$('#installBtn');
 const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
-if(!isStandalone()){
+if(isStandalone()){
+ installBtn.textContent='دخول إلى الجدول';
+ installBtn.addEventListener('click',closeWelcomeModal);
+}else{
  installBtn.hidden=false;
- window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;installBtn.textContent='＋ تثبيت التطبيق'});
- window.addEventListener('appinstalled',()=>{installPrompt=null;installBtn.hidden=true;toast('تم تثبيت التطبيق بنجاح')});
+ window.addEventListener('beforeinstallprompt',event=>{
+  event.preventDefault();
+  installPrompt=event;
+  installBtn.textContent='＋ تثبيت التطبيق';
+ });
+ window.addEventListener('appinstalled',()=>{
+  installPrompt=null;
+  installBtn.textContent='تم تثبيت التطبيق';
+  toast('تم تثبيت التطبيق بنجاح');
+  setTimeout(closeWelcomeModal,700);
+ });
  installBtn.addEventListener('click',async()=>{
   if(installPrompt){
    installPrompt.prompt();
    const choice=await installPrompt.userChoice;
-   if(choice.outcome==='accepted')installBtn.hidden=true;
    installPrompt=null;
+   if(choice.outcome==='accepted'){
+    installBtn.textContent='تم تثبيت التطبيق';
+   }else{
+    closeWelcomeModal();
+   }
    return;
   }
   const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;
   toast(isIOS?'للتثبيت: اضغط مشاركة في Safari ثم «إضافة إلى الشاشة الرئيسية»':'للتثبيت: افتح قائمة المتصفح ⋮ ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»');
+  setTimeout(closeWelcomeModal,600);
  });
 }
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
