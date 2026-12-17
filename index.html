@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8d4b83"><meta name="description" content="جدولي اليومي لشهر رمضان - متابعة العبادات والعادات اليومية">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="styles.css">
+<title>جدولي الرمضاني | رمضان كريم</title>
+</head>
+<body>
+<div id="welcomeModal" class="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+<div class="welcome-card">
+<button id="closeWelcome" class="welcome-close" type="button" aria-label="إغلاق">×</button>
+<img id="welcomeTitle" class="welcome-ramadan" src="ramadan-kareem.png" alt="رمضان كريم">
+<h2>تهنئة من القلب</h2>
+<p class="welcome-shop">محل ألوان للطباعة والتصميم</p>
+<img class="welcome-logo" src="alwan.png" alt="شعار محل ألوان للطباعة والتصميم">
+<p class="welcome-location">ولاية الأغواط – بلدية الخنق</p>
+<h3>يتمنى لكم شهراً مباركاً</h3>
+<p class="welcome-message">تقبّل الله صيامكم وقيامكم، وجعل أيامكم مليئة بالخير والبركة.</p>
+<p class="welcome-greeting">كل عام وأنتم بخير 🌙</p>
+<button id="enterBtn" class="enter-btn" type="button">دخول إلى الجدول</button>
+</div>
+</div>
+<header class="topbar no-print"><div class="brand"><span class="brand-icon">☾</span><div><strong>جدولي الرمضاني</strong><small>كل يوم خطوة أقرب إلى الله</small></div></div><div class="top-actions"><div class="settings-wrap"><button id="settingsBtn" class="btn light settings-btn" type="button" aria-label="الإعدادات" aria-expanded="false" aria-controls="settingsMenu">⚙</button><div id="settingsMenu" class="settings-menu" role="menu" hidden><button id="mobilePrintBtn" type="button" role="menuitem">⎙ طباعة A4</button><button id="exportBtn" type="button" role="menuitem">↓ نسخ احتياطي</button><button id="importBtn" type="button" role="menuitem">↑ استعادة البيانات</button><input id="importFile" type="file" accept="application/json,.json" hidden><button id="resetBtn" class="danger" type="button" role="menuitem">إعادة الضبط</button></div></div><button id="printBtn" class="btn light desktop-print">⎙ طباعة A4</button><div class="audience-switch" aria-label="اختيار التصميم"><button type="button" data-audience="all" class="active"> للجميع </button><button type="button" data-audience="girls">البنات</button><button type="button" data-audience="boys">الأولاد</button></div></div></header>
+<main class="page">
+<section class="hero"><div class="lantern l1">🏮</div><div class="hero-copy"><span class="eyebrow">🌙 رمضان شهر الخير والبركة</span><h1>جدولي اليومي الرمضاني</h1><p>30 يوماً من الطاعة، والإنجاز، والعادات الجميلة</p><div class="hero-quote">﴿ وَأَنْ تَصُومُوا خَيْرٌ لَكُمْ إِنْ كُنْتُمْ تَعْلَمُونَ ﴾</div></div><div class="moon">☾</div><div class="lantern l2">🏮</div></section>
+<section class="ramadan-timer no-print" aria-label="العد التنازلي لشهر رمضان"><div class="timer-title"><span>🌙</span><div><strong id="ramadanTimerTitle">المتبقي على شهر رمضان</strong><small id="ramadanDate">التاريخ المتوقع حسب التقويم القمري</small></div></div><div class="timer-grid" aria-live="polite"><div><b id="timerDays">0</b><span>يوم</span></div><div><b id="timerHours">0</b><span>ساعة</span></div><div><b id="timerMinutes">0</b><span>دقيقة</span></div><div><b id="timerSeconds">0</b><span>ثانية</span></div></div></section>
+<section class="summary no-print"><div><span>الأيام التي بدأت</span><b id="daysStarted">0 / 30</b></div><div><span>مجموع الإنجازات</span><b id="totalDone">0</b></div><div><span>نسبة الالتزام</span><b id="overall">0%</b></div><div class="overall-track"><i id="overallBar"></i></div></section>
+<div class="content-grid">
+<aside class="side-col">
+<section class="side-card"><h2>♡ أهدافي في رمضان</h2><p class="hint" id="goalHint">اختر أهدافاً بسيطة تود المحافظة عليها</p><div class="goal-list" id="goals"></div><div class="add-goal no-print"><input id="goalInput" maxlength="55" placeholder="أضف هدفاً..."/><button id="addGoal" aria-label="إضافة هدف">＋</button></div></section>
+<section class="side-card adhkar"><h2>✿ أذكار يومية</h2><div class="dhikr">سبحان الله</div><div class="dhikr">الحمد لله</div><div class="dhikr">لا إله إلا الله</div><div class="dhikr">الله أكبر</div><div class="dhikr">أستغفر الله</div><div class="dhikr">اللهم صلّ وسلم على نبينا محمد</div></section>
+<section class="side-card dua"><div class="dua-heart">♡</div><h2>رمضان مبارك</h2><p>يا رب تقبّل صيامنا وقيامنا، وبلّغنا ليلة القدر.</p></section>
+</aside>
+<section class="tracker-wrap"><div class="tracker-heading"><div><h2>متابعة الأعمال اليومية</h2><p>ضع علامة عند إنجاز العمل — يمكنك تعديلها في أي وقت.</p></div><span class="month-tag">رمضان · 30 يوماً</span></div>
+<div class="table-scroll"><table class="tracker"><thead><tr><th class="day-col">اليوم</th><th><span class="th-icon">☾</span>الصلاة<br><small>في وقتها</small></th><th><span class="th-icon">📖</span>قراءة القرآن<br><small>ورد يومي</small></th><th><span class="th-icon">♡</span>الأذكار<br><small>والدعاء</small></th><th><span class="th-icon">✿</span>الصدقة<br><small>ولو بالقليل</small></th><th><span class="th-icon">★</span>عمل نافع<br><small>تعلم / بيت / عمل</small></th><th class="note-col">ملاحظة</th></tr></thead><tbody id="daysBody"></tbody></table></div>
+<div class="table-foot"><span>♡ لا يشترط الكمال، المهم الاستمرار</span><span id="savedLabel">✓ يُحفظ تلقائياً على جهازك</span></div>
+</section>
+</div>
+<section class="closing"><span>✿</span><strong>كل يوم فرصة جديدة للتقرب إلى الله</strong><span>✿</span></section>
+<footer class="no-print"><div>جدولي الرمضاني <span>•</span> بياناتك خاصة ومحفوظة على هذا الجهاز</div><div class="shop-credit"><img src="alwan.png" alt="شعار محل ألوان للطباعة والتصميم"><strong>محل ألوان للطباعة والتصميم</strong></div></footer>
+</main>
+<div id="toast" class="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
