@@ -81,7 +81,6 @@ function closeWelcomeModal(){
  $('#welcomeModal').setAttribute('aria-hidden','true');
 }
 $('#closeWelcome').onclick=closeWelcomeModal;
-$('#enterBtn').onclick=closeWelcomeModal;
 document.addEventListener('keydown',event=>{
  if(event.key==='Escape'&&!$('#welcomeModal').classList.contains('hidden'))closeWelcomeModal();
 });
