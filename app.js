@@ -343,6 +343,17 @@ if(isStandalone()){
   setTimeout(closeWelcomeModal,700);
  });
  installBtn.addEventListener('click',async()=>{
+  const isAndroid=/android/i.test(navigator.userAgent);
+  const isChrome=/\bChrome\//i.test(navigator.userAgent)&&!/\b(?:EdgA|OPR|SamsungBrowser)\//i.test(navigator.userAgent);
+  const isEmbeddedBrowser=/FBAN|FBAV|Instagram|; wv\)/i.test(navigator.userAgent);
+  if(isAndroid&&isSecure&&(!isChrome||isEmbeddedBrowser)){
+   const page=new URL(window.location.href);
+   const chromeIntent=`intent://${page.host}${page.pathname}${page.search}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(page.href)};end`;
+   installHelp.hidden=false;
+   installHelp.textContent='جارٍ فتح الصفحة في Chrome لإكمال تثبيت التطبيق.';
+   window.location.href=chromeIntent;
+   return;
+  }
   if(installPrompt){
    installPrompt.prompt();
    const choice=await installPrompt.userChoice;
