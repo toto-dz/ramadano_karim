@@ -357,6 +357,14 @@ if(isStandalone()){
  });
  installBtn.addEventListener('click',async()=>{
   if(openInChromeIfNeeded())return;
+  const isAndroid=/android/i.test(navigator.userAgent);
+  const isSecure=window.isSecureContext;
+  if(isAndroid&&isSecure&&!installPrompt&&'serviceWorker' in navigator){
+   await Promise.race([
+    navigator.serviceWorker.ready.catch(()=>{}),
+    new Promise(resolve=>setTimeout(resolve,1500))
+   ]);
+  }
   if(installPrompt){
    installPrompt.prompt();
    const choice=await installPrompt.userChoice;
@@ -371,7 +379,11 @@ if(isStandalone()){
    return;
   }
   const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;
-  const isSecure=window.isSecureContext;
+  if(isAndroid&&isSecure){
+   installHelp.hidden=true;
+   closeWelcomeModal();
+   return;
+  }
   installHelp.hidden=false;
   if(!isSecure){
    installHelp.textContent='التثبيت متاح فقط عند فتح الرابط عبر HTTPS أو localhost، وليس عند فتح الملف مباشرة.';
