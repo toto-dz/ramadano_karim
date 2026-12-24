@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ramadan-table-v6';
+const CACHE_NAME = 'ramadan-table-v7';
 const CACHE_PREFIX = 'ramadan-table-';
 const APP_FILES = [
   './index.html',

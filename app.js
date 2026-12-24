@@ -390,9 +390,10 @@ if(isStandalone()){
   }else if(isIOS){
    installHelp.textContent='على iPhone: افتح الموقع في Safari، اضغط المشاركة ⬆، ثم «إضافة إلى الشاشة الرئيسية».';
   }else{
-   installHelp.textContent='في Chrome: افتح قائمة المتصفح ⋮، ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». إن لم يظهر الخيار، افتح الصفحة عبر رابط HTTPS وليس عبر ملف محلي.';
+   installHelp.hidden=true;
+   closeWelcomeModal();
   }
  });
 }
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(registration=>registration.update()).catch(()=>{}))}
 })();
