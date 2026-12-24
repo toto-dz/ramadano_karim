@@ -302,7 +302,20 @@ setAudience(data.audience);
 let installPrompt=null;
 const installBtn=$('#installBtn');
 const installHelp=$('#installHelp');
+function openInChromeIfNeeded(){
+ const userAgent=navigator.userAgent;
+ const isAndroid=/android/i.test(userAgent);
+ const isChrome=/\bChrome\//i.test(userAgent)&&!/\b(?:EdgA|OPR|SamsungBrowser)\//i.test(userAgent);
+ const isEmbeddedBrowser=/FBAN|FBAV|Instagram|; wv\)/i.test(userAgent);
+ if(!isAndroid||!window.isSecureContext||isChrome&&!isEmbeddedBrowser)return false;
+ const page=new URL(window.location.href);
+ const fallback=encodeURIComponent(page.href);
+ const intent=`intent://${page.host}${page.pathname}${page.search}#Intent;scheme=https;package=com.android.chrome;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=${fallback};end`;
+ window.location.href=intent;
+ return true;
+}
 $('#shareAppBtn').addEventListener('click',async()=>{
+ if(openInChromeIfNeeded())return;
  const shareData={title:'جدولي الرمضاني',text:'شارك تطبيق جدولي الرمضاني لتعم الفائدة والأجر بإذن الله.',url:window.location.href};
  const help=$('#shareHelp');
  help.hidden=true;
@@ -343,17 +356,7 @@ if(isStandalone()){
   setTimeout(closeWelcomeModal,700);
  });
  installBtn.addEventListener('click',async()=>{
-  const isAndroid=/android/i.test(navigator.userAgent);
-  const isChrome=/\bChrome\//i.test(navigator.userAgent)&&!/\b(?:EdgA|OPR|SamsungBrowser)\//i.test(navigator.userAgent);
-  const isEmbeddedBrowser=/FBAN|FBAV|Instagram|; wv\)/i.test(navigator.userAgent);
-  if(isAndroid&&isSecure&&(!isChrome||isEmbeddedBrowser)){
-   const page=new URL(window.location.href);
-   const chromeIntent=`intent://${page.host}${page.pathname}${page.search}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(page.href)};end`;
-   installHelp.hidden=false;
-   installHelp.textContent='جارٍ فتح الصفحة في Chrome لإكمال تثبيت التطبيق.';
-   window.location.href=chromeIntent;
-   return;
-  }
+  if(openInChromeIfNeeded())return;
   if(installPrompt){
    installPrompt.prompt();
    const choice=await installPrompt.userChoice;
